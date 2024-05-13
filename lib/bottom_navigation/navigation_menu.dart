@@ -3,6 +3,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:get/get.dart';
 
 import 'package:sarprasonlinemobile/features/dashboard/dashboard.dart';
+import 'package:sarprasonlinemobile/features/inventory/inventory.dart';
+import 'package:sarprasonlinemobile/features/profile/profile.dart';
 
 class NavigationMenu extends StatelessWidget {
   const NavigationMenu({super.key});
@@ -19,8 +21,8 @@ class NavigationMenu extends StatelessWidget {
           onDestinationSelected: (index) => controller.selectedIndex.value = index,
           destinations: const [
             NavigationDestination(icon: Icon(Iconsax.home), label: 'Home',),
-            NavigationDestination(icon: Icon(Iconsax.shop), label: 'Tracking'),
-            NavigationDestination(icon: Icon(Iconsax.user), label: 'Profil'),
+            NavigationDestination(icon: Icon(Iconsax.archive_2), label: 'Inventory'),
+            NavigationDestination(icon: Icon(Iconsax.user), label: 'Profile'),
           ],
         ),
       ),
@@ -31,5 +33,5 @@ class NavigationMenu extends StatelessWidget {
 
 class NavigationController extends GetxController{
   final Rx<int> selectedIndex = 0.obs;
-  final screens = [const DashboardPage(),Container(color: Colors.blue,),Container(color: Colors.blue,)];
+  final screens = [const DashboardPage(),const InventoryPage(),const ProfilePage()];
 } 

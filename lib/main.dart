@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:sarprasonlinemobile/features/dashboard/dashboard.dart';
 import 'package:sarprasonlinemobile/features/detail_item/detail.dart';
+import 'package:sarprasonlinemobile/features/inventory/card_test.dart';
 import 'package:sarprasonlinemobile/features/inventory/inventory.dart';
+import 'package:sarprasonlinemobile/features/login/login.dart';
+import 'package:sarprasonlinemobile/features/profile/profile.dart';
 import 'package:sarprasonlinemobile/features/register/register_page.dart';
-import 'package:sarprasonlinemobile/features/welcome/welcome_pages.dart';
+import 'package:sarprasonlinemobile/features/tambah_barang/tambah_barang.dart';
+import 'package:sarprasonlinemobile/features/login/login.dart';
+import 'package:sarprasonlinemobile/bottom_navigation/navigation_menu.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,12 +20,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false,
       // theme: ThemeData(
       //   primaryColor: primaryColor,
       //   canvasColor: Colors.transparent,
       // ),
-      home: DashboardPage(),
+      home: NavigationMenu(),
     );
   }
 }

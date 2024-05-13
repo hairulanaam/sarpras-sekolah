@@ -28,7 +28,7 @@ class SearchWidget extends StatelessWidget {
             child: TextFormField(
               controller: controller,
               decoration:  InputDecoration(
-                hintText: "Cari barang",
+                hintText: "Cari",
                 hintStyle: GoogleFonts.poppins(
                   textStyle: const TextStyle(color: Colors.grey),
                 ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax/iconsax.dart';
 
-import 'package:sarprasonlinemobile/features/welcome/welcome_pages.dart';
+import 'package:sarprasonlinemobile/features/login/login.dart';
 
 const _blueColor = Color(0xFF3B82F6);
 
@@ -38,7 +38,7 @@ class _RegisterState extends State<RegisterPage> {
                     icon: const Icon(Iconsax.arrow_left), color: Colors.white,
                     onPressed: () {
                       Navigator.pop(context,
-                        MaterialPageRoute(builder: (_) => const WelcomePage())
+                        MaterialPageRoute(builder: (_) => const LoginPage())
                       );
                     },
                   ), 
@@ -201,7 +201,7 @@ class _RegisterState extends State<RegisterPage> {
                           onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (_) => const WelcomePage())
+                              MaterialPageRoute(builder: (_) => const LoginPage())
                             );
                           },
                           style: ElevatedButton.styleFrom(

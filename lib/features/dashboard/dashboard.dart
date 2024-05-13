@@ -27,6 +27,10 @@ class _DashboardPageState extends State<DashboardPage> {
   final controller = TextEditingController();
   List<Item> items = allItem;
 
+
+
+//  di atas tab bar tambahkn card untuk menampilkan berapa barang yang pengajuan dipinjam dan riwayat
+// modifikasi listview dahsboard sperti di youtube furniture app
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -83,7 +87,7 @@ class _DashboardPageState extends State<DashboardPage> {
                         Text("Teknik Komputer",
                           style: GoogleFonts.poppins(
                             textStyle: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w500
-                          ),
+                            ),
                           ),
                         ),
                       ],
@@ -113,43 +117,64 @@ class _DashboardPageState extends State<DashboardPage> {
                           color: Colors.white,
                           surfaceTintColor: Colors.white,
                           elevation: 1,
+                          shadowColor: const Color(0xffD3D3D3),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), ),
                           child: Padding(
                             padding: const EdgeInsets.all(7),
                             child: Row(
                               children: [
+                                const Padding(padding: EdgeInsets.only(left: 4)),
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(10),
-                                  child: Image.asset(width: 75, height: 75, fit: BoxFit.cover,
-                                  item.image),
+                                  child: Image.asset(width: 75, height: 75, fit: BoxFit.cover, item.image),
                                 ),
                                 const SizedBox(width: 10,),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        const Icon(Icons.person_pin, color: _blueColor, size: 15,),
-                                        const SizedBox(width: 3,),
-                                        Text(style: GoogleFonts.poppins(
-                                          textStyle: const TextStyle(color: Colors.black,fontSize: 18, fontWeight: FontWeight.w500),
-                                        ),
-                                        item.nama),
-                                      ],
-                                    ),
-                                    Text(style: GoogleFonts.poppins(
-                                      textStyle: const TextStyle(color: Colors.grey,fontSize: 14,),
-                                    ),
-                                    item.kelas),
-                                    const SizedBox(height: 7),
-                                    Text(style: GoogleFonts.poppins(
-                                      textStyle: const TextStyle(color: Colors.grey,fontSize: 17),
-                                    ),
-                                    item.deskripsi),
-                                  ],
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          const Icon(Icons.person_pin, color: _blueColor, size: 15,),
+                                          const SizedBox(width: 3,),
+                                          Text(style: GoogleFonts.poppins(
+                                            textStyle: const TextStyle(color: Colors.black,fontSize: 18, fontWeight: FontWeight.w500),
+                                          ),
+                                          item.nama),
+                                        ],
+                                      ),
+                                      Text(style: GoogleFonts.poppins(
+                                        textStyle: const TextStyle(color: Colors.grey,fontSize: 14,),
+                                      ),
+                                      item.kelas),
+                                      const SizedBox(height: 7),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(style: GoogleFonts.poppins(
+                                            textStyle: const TextStyle(color: Colors.grey,fontSize: 17),
+                                          ),
+                                          item.deskripsi),
+                                          Row(
+                                            children: [
+                                              Text("View Detail",
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: const TextStyle(color: _blueColor, fontSize: 12
+                                                  ),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 10),
+                                              const Icon(Iconsax.arrow_circle_right5, color: _blueColor, size: 17),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
+
                           ),
                         ),
                       ),
@@ -157,92 +182,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   );
                 },
               ),
-              // ListView.builder(
-              //   physics: const NeverScrollableScrollPhysics(),
-              //   shrinkWrap: true,
-              //   itemCount: items.length,
-              //   itemBuilder: (context, index) {
-              //     final item = items[index];
-              //     return GestureDetector(
-              //       onTap: () => Navigator.push(
-              //         context,
-              //         MaterialPageRoute(builder: (context) => const DetailPage()),
-              //       ),
-              //       child: SizedBox(
-              //         height: 105,
-              //         child: Padding(
-              //           padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 10),
-              //           child: Card(
-              //             color: Colors.white,
-              //             surfaceTintColor: Colors.white,
-              //             elevation: 1,
-              //             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              //             child: Padding(
-              //               padding: const EdgeInsets.all(6),
-              //               child: Stack( 
-              //                 children: [
-              //                   Positioned(
-              //                     child: ClipRRect(
-              //                       borderRadius: BorderRadius.circular(10),
-              //                       child: Image.asset(
-              //                         width: 70,
-              //                         height: 70,
-              //                         fit: BoxFit.cover,
-              //                         item.image,
-              //                       ),
-              //                     ),
-              //                   ),
-              //                   Positioned(
-              //                     left: 65,
-              //                     child: Row(
-              //                       mainAxisAlignment: MainAxisAlignment.spaceBetween, 
-              //                       children: [
-              //                         Column(
-              //                           crossAxisAlignment: CrossAxisAlignment.start,
-              //                           children: [
-              //                             Row(
-              //                               children: [
-              //                                 const Icon(Icons.person, color: _blueColor, size: 14),
-              //                                 const SizedBox(width: 3),
-              //                                 Text(
-              //                                   item.nama,
-              //                                   style: GoogleFonts.poppins(
-              //                                     textStyle: const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.w500),
-              //                                   ),
-              //                                 ),
-              //                               ],
-              //                             ),
-              //                             Text(
-              //                               item.kelas,
-              //                               style: GoogleFonts.poppins(
-              //                                 textStyle: const TextStyle(color: Colors.grey, fontSize: 14),
-              //                               ),
-              //                             ),
-              //                             const SizedBox(height: 8),
-              //                           ],
-              //                         ),
-              //                         const Icon(Iconsax.info_circle5, color: _blueColor, size: 18),
-              //                       ],
-              //                     ),
-              //                   ),
-              //                   Positioned(
-              //                     top: 60,
-              //                     child: Text(
-              //                       item.deskripsi,
-              //                       style: GoogleFonts.poppins(
-              //                         textStyle: const TextStyle(color: Colors.grey, fontSize: 17),
-              //                       ),
-              //                     ),
-              //                   ),
-              //                 ],
-              //               ),
-              //             ),
-              //           ),
-              //         ),
-              //       ),
-              //     );
-              //   },
-              // ),
             ],
           ),
         ),

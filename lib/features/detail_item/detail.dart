@@ -39,7 +39,7 @@ class DetailPage extends StatelessWidget {
                       CustomAppBar(
                         showBackArrow: true,
                         title: Text(
-                          "Detail Page",
+                          "Detail Item",
                           style: GoogleFonts.poppins(
                             textStyle: const TextStyle(
                               color: Colors.black,
@@ -58,7 +58,6 @@ class DetailPage extends StatelessWidget {
                   children: [
                     CustomText(text: "Laptop Asus", color: Colors.black, fontSize: 30, fontWeight: FontWeight.w600),
                     SizedBox(height: 20),
-                    CustomText(text: "Informasi Barang", color: Colors.black, fontSize: 20, fontWeight: FontWeight.w400,),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -81,7 +80,6 @@ class DetailPage extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: 8),
-                    CustomText(text: "Informasi Siswa", color: Colors.black, fontSize: 20, fontWeight: FontWeight.w400,),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
