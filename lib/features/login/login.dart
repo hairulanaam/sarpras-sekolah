@@ -30,7 +30,7 @@ class LoginPage extends StatelessWidget {
                   children: [
                     Text("Welcome",
                       style: GoogleFonts.poppins(
-                        textStyle: const TextStyle(color: Color(0xffFDFDFD), fontSize: 30, fontWeight: FontWeight.w600
+                        textStyle: const TextStyle(color: Color(0xffFDFDFD), fontSize: 30
                         ),
                       ),
                     ),

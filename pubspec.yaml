@@ -17,6 +17,10 @@ dependencies:
   flutter_native_splash: ^2.4.0
   get: ^4.6.1
   image_picker: ^1.1.1
+  http: ^1.2.1
+  accordion: ^2.6.0
+  expansion_widget: ^0.1.0
+  quickalert: ^1.1.0
 
 dev_dependencies:
   flutter_lints: ^3.0.0

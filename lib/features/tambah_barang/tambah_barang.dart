@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -5,11 +7,20 @@ import 'package:iconsax/iconsax.dart';
 import 'package:sarprasonlinemobile/bottom_navigation/navigation_menu.dart';
 import 'package:sarprasonlinemobile/common_widgets/appbar/appbar.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:quickalert/quickalert.dart';
+import 'package:http/http.dart' as http;
+
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
+import 'package:mime/mime.dart';
 
 const _blueColor = Color(0xFF3B82F6);
 class TambahBarangPage extends StatefulWidget {
-  const TambahBarangPage({
-    super.key});
+  const TambahBarangPage({super.key});
 
   @override
   State<TambahBarangPage> createState() => _TambahBarangPageState();
@@ -17,28 +28,83 @@ class TambahBarangPage extends StatefulWidget {
 
 class _TambahBarangPageState extends State<TambahBarangPage> {
   int _counter = 0;
-  
-  @override
-  Widget build(BuildContext context) {
-    Future<void> _openGallery() async {
-      var imagePicker = ImagePicker(); 
-      var pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
-    }
+  List<TextEditingController> _serialControllers = [];
+  List<TextEditingController> _brandControllers = [];
+  TextEditingController _namaBarangController = TextEditingController();
+  File? _selectedImage;
 
-    void _increment() {
+  @override
+  void initState() {
+    super.initState();
+    _updateControllers();
+  }
+
+  void _updateControllers() {
+    while (_serialControllers.length < _counter) {
+      _serialControllers.add(TextEditingController());
+      _brandControllers.add(TextEditingController());
+    }
+    while (_serialControllers.length > _counter) {
+      _serialControllers.removeLast();
+      _brandControllers.removeLast();
+    }
+  }
+
+  Future<void> _openGallery() async {
+    var imagePicker = ImagePicker();
+    var pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
       setState(() {
-        _counter++;
+        _selectedImage = File(pickedFile.path);
       });
     }
+  }
+
+  void _increment() {
+    setState(() {
+      _counter++;
+      _updateControllers();
+    });
+  }
 
   void _decrement() {
     setState(() {
       if (_counter > 0) {
         _counter--;
+        _updateControllers();
       }
     });
   }
 
+  Future<void> _submitData() async {
+    final url = Uri.parse('http://192.168.1.9/api_sarpras/add_item.php');
+    var request = http.MultipartRequest('POST', url);
+    request.fields['nama_barang'] = _namaBarangController.text;
+
+    for (int i = 0; i < _counter; i++) {
+      request.fields['nomor_seri[$i]'] = _serialControllers[i].text;
+      request.fields['merk[$i]'] = _brandControllers[i].text;
+    }
+
+    if (_selectedImage != null) {
+      request.files.add(await http.MultipartFile.fromPath(
+        'gambar_barang',
+        _selectedImage!.path,
+      ));
+    }
+
+    var response = await request.send();
+    if (response.statusCode == 200) {
+      final respStr = await response.stream.bytesToString();
+      print('Response: $respStr');
+      // notif alert
+    } else {
+      print('Failed to upload data');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
         backgroundColor: const Color(0xffF1F1F1),
@@ -61,117 +127,41 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                 child: Form(
                   child: Column(
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Nama Barang",
-                            style: GoogleFonts.poppins(
-                              textStyle: const TextStyle(color: Colors.black54, fontSize: 17
-                              ),
-                            ),
-                          ),
-                          TextFormField(
-                            decoration: InputDecoration(
-                              filled: true, 
-                              fillColor: Colors.white,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                                borderSide: BorderSide.none
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: Colors.blue, width: 1.5), 
-                              ),
-                              counterText: '', // Hide counter text
-                              hintText: 'Masukkan nama barang',
-                              hintStyle: const TextStyle(fontSize: 16,color: Colors.black12,),
-                              //suffixIcon: const Icon(Icons.error, color: Colors.blue,size: 20),
-                            ),
-                            style: GoogleFonts.poppins(
-                              textStyle: const TextStyle(
-                                fontSize: 16,
-                                color: Colors.black,
-                              ),
-                            ),
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Form ini wajib diisi';
-                              }
-                              return null;
-                            },
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
                       Row(
                         children: [
-                          Expanded(
-                            flex: 1,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text("Jumlah Alat",
-                                  style: GoogleFonts.poppins(
-                                    textStyle: const TextStyle(color: Colors.black54, fontSize: 17
-                                    ),
-                                  ),
-                                ),
-                                TextFormField(
-                                  readOnly: true,
-                                  controller: TextEditingController(text: '$_counter'),
-                                  textAlign: TextAlign.center,
-                                  decoration: InputDecoration(
-                                    filled: true, 
-                                    fillColor: Colors.white,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                      borderSide: BorderSide.none,
-                                    ),
-                                    suffixIcon: IconButton(
-                                      onPressed: _increment,
-                                      icon: Icon(Iconsax.add_circle5, size: 37, color: Colors.blue.withOpacity(0.8)),
-                                    ),
-                                    prefixIcon: IconButton(
-                                      onPressed: _decrement,
-                                      icon: Icon(Iconsax.minus_cirlce5, size: 37, color: Colors.blue.withOpacity(0.8)),
-                                    ),
-                                  ),
-                                  validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Form ini wajib diisi';
-                                  }
-                                  return null;
-                                },
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 10), 
                           Expanded(
                             flex: 2,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text("Nomer Seri",
+                                Text(
+                                  "Nama Barang",
                                   style: GoogleFonts.poppins(
-                                    textStyle: const TextStyle(color: Colors.black54, fontSize: 17
+                                    textStyle: const TextStyle(
+                                      color: Colors.black54,
+                                      fontSize: 17,
                                     ),
                                   ),
                                 ),
                                 TextFormField(
+                                  controller: _namaBarangController,
                                   decoration: InputDecoration(
-                                    filled: true, 
+                                    filled: true,
                                     fillColor: Colors.white,
                                     border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                      borderSide: BorderSide.none
-                                    ),
+                                        borderRadius: BorderRadius.circular(10),
+                                        borderSide: BorderSide.none),
                                     focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: Colors.blue, width: 1.5), 
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: const BorderSide(
+                                          color: Colors.blue, width: 1.5),
                                     ),
-                                    counterText: '', // Hide counter text
-                                    hintText: 'Masukkan nomer seri',
-                                    hintStyle: const TextStyle(fontSize: 16,color: Colors.black12,),
-                                    //suffixIcon: const Icon(Icons.error, color: Colors.blue,size: 20),
+                                    counterText: '',
+                                    hintText: 'Masukkan nama barang',
+                                    hintStyle: const TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.black12,
+                                    ),
                                   ),
                                   style: GoogleFonts.poppins(
                                     textStyle: const TextStyle(
@@ -189,114 +179,262 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                               ],
                             ),
                           ),
+                          SizedBox(width: 4),
+                          Expanded(
+                            flex: 1,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Jumlah Alat",
+                                  style: GoogleFonts.poppins(
+                                    textStyle: const TextStyle(
+                                        color: Colors.black54, fontSize: 17),
+                                  ),
+                                ),
+                                TextFormField(
+                                  readOnly: true,
+                                  controller: TextEditingController(
+                                      text: '$_counter'),
+                                  textAlign: TextAlign.center,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                    suffixIcon: IconButton(
+                                      onPressed: _increment,
+                                      icon: Icon(Icons.add_circle,
+                                          size: 37,
+                                          color: Colors.blue.withOpacity(0.8)),
+                                    ),
+                                    prefixIcon: IconButton(
+                                      onPressed: _decrement,
+                                      icon: Icon(Icons.remove_circle,
+                                          size: 37,
+                                          color: Colors.blue.withOpacity(0.8)),
+                                    ),
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Form ini wajib diisi';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
+                      ),
+                      const SizedBox(height: 10),
+                      ListView.builder(
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: _counter,
+                        itemBuilder: (context, index) {
+                          return Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Nomer Seri",
+                                          style: GoogleFonts.poppins(
+                                            textStyle: const TextStyle(
+                                                color: Colors.black54,
+                                                fontSize: 17),
+                                          ),
+                                        ),
+                                        TextFormField(
+                                          controller:
+                                              _serialControllers[index],
+                                          decoration: InputDecoration(
+                                            filled: true,
+                                            fillColor: Colors.white,
+                                            border: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                borderSide: BorderSide.none),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: const BorderSide(
+                                                  color: Colors.blue,
+                                                  width: 1.5),
+                                            ),
+                                            counterText: '', // Hide counter text
+                                            hintText: 'Masukkan nomer seri',
+                                            hintStyle: const TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black12,
+                                            ),
+                                          ),
+                                          style: GoogleFonts.poppins(
+                                            textStyle: const TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                          validator: (value) {
+                                            if (value == null || value.isEmpty) {
+                                              return 'Form ini wajib diisi';
+                                            }
+                                            return null;
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(width: 4),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Merk Barang",
+                                          style: GoogleFonts.poppins(
+                                            textStyle: const TextStyle(
+                                                color: Colors.black54,
+                                                fontSize: 17),
+                                          ),
+                                        ),
+                                        TextFormField(
+                                          controller: _brandControllers[index],
+                                          decoration: InputDecoration(
+                                            filled: true,
+                                            fillColor: Colors.white,
+                                            border: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide.none,
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: const BorderSide(
+                                                  color: Colors.blue,
+                                                  width: 1.5),
+                                            ),
+                                            counterText: '', // Hide counter text
+                                            hintText: 'Masukkan merk barang',
+                                            hintStyle: const TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black12,
+                                            ),
+                                          ),
+                                          style: GoogleFonts.poppins(
+                                            textStyle: const TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                          validator: (value) {
+                                            if (value == null || value.isEmpty) {
+                                              return 'Form ini wajib diisi';
+                                            }
+                                            return null;
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                            ],
+                          );
+                        },
                       ),
                       const SizedBox(height: 10),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Merk Barang",
-                            style: GoogleFonts.poppins(
-                              textStyle: const TextStyle(color: Colors.black54, fontSize: 17
-                              ),
-                            ),
-                          ),
-                          TextFormField(
-                            decoration: InputDecoration(
-                              filled: true, 
-                              fillColor: Colors.white,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                                borderSide: BorderSide.none,
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: Colors.blue, width: 1.5), 
-                              ),
-                              counterText: '', // Hide counter text
-                              hintText: 'Masukkan merk barang',
-                              hintStyle: const TextStyle(fontSize: 16,color: Colors.black12,),
-                              //suffixIcon: const Icon(Icons.error, color: Colors.blue,size: 20),
-                            ),
+                          Text(
+                            "Foto Barang",
                             style: GoogleFonts.poppins(
                               textStyle: const TextStyle(
-                                fontSize: 16,
-                                color: Colors.black,
-                              ),
-                            ),
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Form ini wajib diisi';
-                              }
-                              return null;
-                            },
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Foto Barang",
-                            style: GoogleFonts.poppins(
-                              textStyle: const TextStyle(color: Colors.black54, fontSize: 17
-                              ),
+                                  color: Colors.black54, fontSize: 17),
                             ),
                           ),
                           GestureDetector(
                             onTap: () {
-                              _openGallery(); 
+                              _openGallery();
                             },
                             child: Container(
                               height: 150,
                               width: MediaQuery.of(context).size.width,
                               decoration: BoxDecoration(
-                                color: Colors.white, 
+                                color: Colors.white,
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: const Center(
-                                child: Icon(Icons.add_photo_alternate, color: Colors.grey, size: 50), 
+                              child: Center(
+                                child: _selectedImage == null
+                                    ? Icon(Icons.add_photo_alternate,
+                                        color: Colors.grey, size: 50)
+                                    : Image.file(_selectedImage!),
                               ),
                             ),
                           ),
                         ],
                       ),
-
                     ],
-                  )
+                  ),
                 ),
               ),
             ],
           ),
         ),
         bottomNavigationBar: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 18),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
           child: Container(
             height: 60,
             width: MediaQuery.of(context).size.width,
             child: ElevatedButton(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const NavigationMenu())
+                QuickAlert.show(
+                  context: context,
+                  type: QuickAlertType.confirm,
+                  title: 'Konfirmasi',
+                  text: 'Apakah Anda yakin ingin menambahkan data ini?',
+                  confirmBtnText: 'Nggeh',
+                  cancelBtnText: 'Mboten',
+                  onConfirmBtnTap: () async {
+                    Navigator.of(context).pop();
+                    await _submitData();
+                    QuickAlert.show(
+                      context: context,
+                      type: QuickAlertType.success,
+                      text: 'Data berhasil disimpan!',
+                    );
+                  },
+                  onCancelBtnTap: () {
+                    Navigator.of(context).pop();
+                  },
                 );
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15)
-                ),
-                backgroundColor: _blueColor,
+                    borderRadius: BorderRadius.circular(15)),
+                backgroundColor: Colors.blue,
                 elevation: 0,
               ),
               child: Text(
                 "Tambah",
                 style: GoogleFonts.poppins(
                   textStyle: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500
-                  ),
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500),
                 ),
-              )
+              ),
             ),
           ),
         ),

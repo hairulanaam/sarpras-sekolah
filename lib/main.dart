@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sarprasonlinemobile/features/dashboard/dashboard.dart';
 import 'package:sarprasonlinemobile/features/detail_item/detail.dart';
 import 'package:sarprasonlinemobile/features/inventory/card_test.dart';
+import 'package:sarprasonlinemobile/features/inventory/inventoryOld.dart';
 import 'package:sarprasonlinemobile/features/inventory/inventory.dart';
 import 'package:sarprasonlinemobile/features/login/login.dart';
 import 'package:sarprasonlinemobile/features/profile/profile.dart';
@@ -25,7 +26,7 @@ class MyApp extends StatelessWidget {
       //   primaryColor: primaryColor,
       //   canvasColor: Colors.transparent,
       // ),
-      home: NavigationMenu(),
+      home: InventoryPage(),
     );
   }
 }

@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:sarprasonlinemobile/common_widgets/appbar/appbar.dart';
 import 'package:sarprasonlinemobile/features/login/login.dart';
+import 'package:sarprasonlinemobile/features/dashboard/dashboard.dart';
 
 const _blueColor = Color(0xFF3B82F6);
 
@@ -14,39 +16,6 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        bottomSheet: ClipRect(
-          child: Container(
-            height: 50,
-            width: 160,
-            margin: EdgeInsets.only(bottom: 20),
-            child: ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LoginPage())
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15)
-                ),
-                backgroundColor: _blueColor,
-                elevation: 2, 
-                // minimumSize: Size(MediaQuery.of(context).size.width, 60),
-              ),
-              child: Text(
-                "Logout",
-                style: GoogleFonts.poppins(
-                  textStyle: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500
-                  ),
-                ),
-              )
-            ),
-          ),
-        ),
         body: SingleChildScrollView(
           child: Column(
             children: [
@@ -61,95 +30,165 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                child: Container(
-                  child: Column(
-                    children: [
-                      Row(
+              Container(
+                child: Column(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(100),
+                      child: Image.asset(
+                        "assets/images/laptop.png",
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text("Nathan Tjoe",
+                      style: GoogleFonts.poppins(
+                        textStyle: const TextStyle(color: Colors.black54, fontSize: 20, fontWeight: FontWeight.w500
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Container(
+                      height: MediaQuery.of(context).size.height,
+                      color: const Color(0xffF1F1F1),
+                      child: Column(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(100),
-                            child: Image.asset(
-                              "assets/images/laptop.png",
-                              width: 70,
-                              height: 70,
-                              fit: BoxFit.cover,
+                          const SizedBox(height: 8),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Colors.blue,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 6),
+                              child: Text(
+                                "Teknik Komputer",
+                                style: GoogleFonts.poppins(
+                                  textStyle: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w400),
+                                ),
+                              ),
                             ),
                           ),
-                          SizedBox(width: 10),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("Nathan Tjoe",
-                                style: GoogleFonts.poppins(
-                                  textStyle: const TextStyle(color: _blueColor, fontSize: 20, fontWeight: FontWeight.w500
+                          const SizedBox(height: 15),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => const DashboardPage()),
+                                );
+                              },
+                              child: Container(
+                                height: 60,
+                                width: MediaQuery.of(context).size.width,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10), 
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          const Icon(Icons.mode_edit_outline_outlined, color: _blueColor, size: 20),
+                                          const SizedBox(width: 12),
+                                          Text("Informasi Akun",
+                                            style: GoogleFonts.poppins(
+                                              textStyle: const TextStyle(color: Colors.grey, fontSize: 17,),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Icon(Icons.arrow_forward_ios_rounded, color: Colors.grey[200], size: 24),
+                                    ],
                                   ),
                                 ),
                               ),
-                              Text("Teknik Komputer",
-                                style: GoogleFonts.poppins(
-                                  textStyle: const TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.w400
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => const DashboardPage()),
+                                );
+                              },
+                              child: Container(
+                                height: 60,
+                                width: MediaQuery.of(context).size.width,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10), 
                                 ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          const Icon(Icons.enhanced_encryption_outlined, color: _blueColor, size: 20),
+                                          const SizedBox(width: 12),
+                                          Text("Ubah Password",
+                                            style: GoogleFonts.poppins(
+                                              textStyle: const TextStyle(color: Colors.grey, fontSize: 17),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Icon(Icons.arrow_forward_ios_rounded, color: Colors.grey[200], size: 24),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ],
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                                );
+                              },
+                              child: Container(
+                                height: 60,
+                                width: MediaQuery.of(context).size.width,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10), 
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.logout_rounded, color: Colors.red, size: 20),
+                                      const SizedBox(width: 12),
+                                      Text("Keluar",
+                                        style: GoogleFonts.poppins(
+                                          textStyle: const TextStyle(color: Colors.grey, fontSize: 17),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
                           )
                         ],
                       ),
-                      Column(
-                        children: [
-                          Container(
-                            height: 60,
-                            width: MediaQuery.of(context).size.width,
-                            color: Colors.lightBlue,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Icon(Iconsax.profile_2user, color: Colors.grey, size: 20),
-                                    SizedBox(width: 12),
-                                    Text("Informasi Akun",
-                                      style: GoogleFonts.poppins(
-                                        textStyle: const TextStyle(color: Colors.grey, fontSize: 17, fontWeight: FontWeight.w500
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Icon(Iconsax.profile_2user, color: Colors.grey, size: 20),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 10),
-                          Container(
-                            height: 60,
-                            width: MediaQuery.of(context).size.width,
-                            color: Colors.lightBlue,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Icon(Iconsax.profile_2user, color: Colors.grey, size: 20),
-                                    SizedBox(width: 12),
-                                    Text("Ubah Password",
-                                      style: GoogleFonts.poppins(
-                                        textStyle: const TextStyle(color: Colors.grey, fontSize: 17, fontWeight: FontWeight.w500
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Icon(Iconsax.arrow_right, color: Colors.grey, size: 20),
-                              ],
-                            ),
-                          )
-                        ],
-                      )
-                    ],
-                  ),
+                    )
+                  ],
                 ),
               ),
               
