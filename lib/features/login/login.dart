@@ -7,8 +7,17 @@ import 'package:sarprasonlinemobile/features/register/register_page.dart';
 import 'package:sarprasonlinemobile/bottom_navigation/navigation_menu.dart';
 
 const _blueColor = Color(0xFF3B82F6);
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+
   const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  TextEditingController usernameController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +37,13 @@ class LoginPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Welcome",
+                    Text(
+                      "Welcome",
                       style: GoogleFonts.poppins(
-                        textStyle: const TextStyle(color: Color(0xffFDFDFD), fontSize: 30
+                        textStyle: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w500
                         ),
                       ),
                     ),
@@ -39,6 +52,7 @@ class LoginPage extends StatelessWidget {
                       child: Column(
                         children: [
                           TextFormField(
+                            controller: usernameController,
                             decoration: const InputDecoration(
                               labelText: "Username",
                               prefixIcon: Icon(Icons.person_2_rounded),
@@ -54,6 +68,7 @@ class LoginPage extends StatelessWidget {
                             cursorColor: Colors.black
                           ),
                           TextFormField(
+                            controller: passwordController,
                             decoration: const InputDecoration(
                               labelText: "Password",
                               prefixIcon: Icon(Icons.key),

@@ -174,7 +174,7 @@ Future<void> deleteInventoryDetail(int id) async {
                   onTap: () {
                     Navigator.of(context).pop();
                   },
-                  child: Icon(Icons.close_rounded,size: 34, color: _blueColor,)),
+                  child: const Icon(Icons.close_rounded,size: 34, color: _blueColor,)),
               ),
               content: SingleChildScrollView(  
                 child: Column(
@@ -191,7 +191,7 @@ Future<void> deleteInventoryDetail(int id) async {
                             fontSize: 16,
                           ),
                         ),
-                        contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
+                        contentPadding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.0),
                         ),
@@ -207,6 +207,7 @@ Future<void> deleteInventoryDetail(int id) async {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 5),
                     ...itemDetails.asMap().entries.map<Widget>((entry) {
                       int index = entry.key;
                       var detail = entry.value;
@@ -229,7 +230,7 @@ Future<void> deleteInventoryDetail(int id) async {
                                             fontSize: 16,
                                           ),
                                         ),
-                                        contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
+                                        contentPadding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
                                         border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(8.0),
                                         ),
@@ -261,7 +262,7 @@ Future<void> deleteInventoryDetail(int id) async {
                                             fontSize: 16,
                                           ),
                                         ),
-                                        contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
+                                        contentPadding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
                                         border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(8.0),
                                         ),
