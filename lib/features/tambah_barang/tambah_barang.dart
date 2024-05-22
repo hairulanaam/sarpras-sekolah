@@ -179,7 +179,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                               ],
                             ),
                           ),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 4),
                           Expanded(
                             flex: 1,
                             child: Column(
@@ -292,7 +292,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                       ],
                                     ),
                                   ),
-                                  SizedBox(width: 4),
+                                  const SizedBox(width: 4),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
@@ -377,7 +377,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                               ),
                               child: Center(
                                 child: _selectedImage == null
-                                    ? Icon(Icons.add_photo_alternate,
+                                    ? const Icon(Icons.add_photo_alternate,
                                         color: Colors.grey, size: 50)
                                     : Image.file(_selectedImage!),
                               ),

@@ -28,7 +28,7 @@ class _InventoryPageState extends State<InventoryPage> {
   List itemList = [];
   List itemListDetail = [];
   List filteredItemList = [];
-  bool isEditing = false;
+  // bool isEditing = false;
 
   getAllItems() async {
     var response = await http.get(Uri.parse("http://192.168.1.9/api_sarpras/list_inventory.php"));
@@ -58,13 +58,14 @@ class _InventoryPageState extends State<InventoryPage> {
     return itemListDetail.where((detail) => detail['id_barang'].toString() == itemId.toString()).toList();
   }
 
-Future<void> updateInventoryDetail(int id, String nomorSeri, String merk) async {
+Future<void> updateInventoryDetail(int id, String nomorSeri, String merk, String namaBarang) async {
   final response = await http.post(
     Uri.parse("http://192.168.1.9/api_sarpras/edit_list.php"),
     body: {
       'id': id.toString(),
       'nomor_seri': nomorSeri,
       'merk': merk,
+      'nama_barang': namaBarang,
     },
   );
 
@@ -106,6 +107,32 @@ Future<void> deleteInventoryDetail(int id) async {
   }
 }
 
+  Future<void> deleteItem(int id) async {
+    final response = await http.post(
+      Uri.parse("http://192.168.1.9/api_sarpras/delete_barang.php"),
+      body: {
+        'id': id.toString(),
+      },
+    );
+
+    if (response.statusCode == 200) {
+      try {
+        var result = json.decode(response.body);
+        if (result['success']) {
+          await getAllItems();
+          print('Item delete successful');
+        } else {
+          print('Item delete failed: ${result['error']}');
+        }
+      } catch (e) {
+        print('Error parsing JSON: $e');
+        print('Response body: ${response.body}');
+      }
+    } else {
+      print('Server error: ${response.statusCode}');
+    }
+  }
+
   void searchItem(String query) {
     setState(() {
       if (query.isEmpty) {
@@ -126,204 +153,262 @@ Future<void> deleteInventoryDetail(int id) async {
   }
 
   void showEditDialog(BuildContext context, Map<String, dynamic> item) {
-  List itemDetails = getDetailsForItem(item['id']);
-  List<bool> isEditing = List.filled(itemDetails.length, false);
+    List itemDetails = getDetailsForItem(item['id']);
+    List<TextEditingController> seriControllers = itemDetails.map((detail) => TextEditingController(text: detail['nomor_seri'])).toList();
+    List<TextEditingController> merkControllers = itemDetails.map((detail) => TextEditingController(text: detail['merk'])).toList();
+    TextEditingController namaBarangController = TextEditingController(text: item['nama_barang']);
 
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return StatefulBuilder(
-        builder: (context, setState) {
-          return AlertDialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.0),
-            ),
-            backgroundColor: Colors.white,  
-            title: Text(
-              "Edit Item",
-              style: GoogleFonts.poppins(
-                textStyle: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w500,
-                ),
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.0),
               ),
-            ),
-            content: SingleChildScrollView(  
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: itemDetails.asMap().entries.map<Widget>((entry) {
-                  int index = entry.key;
-                  var detail = entry.value;
-                  TextEditingController seriController = TextEditingController(text: detail['nomor_seri']);
-                  TextEditingController merkController = TextEditingController(text: detail['merk']);
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4.0),
-                    child: Column(
-                      children: [
-                        Row(
+              backgroundColor: Colors.white,  
+              title: Align(
+                alignment: Alignment.topRight,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Icon(Icons.close_rounded,size: 34, color: _blueColor,)),
+              ),
+              content: SingleChildScrollView(  
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextFormField(
+                      controller: namaBarangController,
+                      decoration: InputDecoration(
+                        labelText: "Nama Barang",
+                        labelStyle: GoogleFonts.poppins(
+                          textStyle: const TextStyle(
+                            color: Colors.black54,
+                            fontSize: 16,
+                          ),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: const BorderSide(color: _blueColor, width: 1.5),
+                        ),
+                      ),
+                      style: GoogleFonts.poppins(
+                        textStyle: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    ...itemDetails.asMap().entries.map<Widget>((entry) {
+                      int index = entry.key;
+                      var detail = entry.value;
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4.0),
+                        child: Column(
                           children: [
-                            Expanded(
-                              child: Container(
-                                width: 200, 
-                                child: TextFormField(
-                                  controller: seriController,
-                                  readOnly: !isEditing[index],
-                                  decoration: InputDecoration(
-                                    labelText: "Seri",
-                                    labelStyle: GoogleFonts.poppins(
-                                      textStyle: const TextStyle(
-                                        color: Colors.black54,
-                                        fontSize: 16,
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    width: 200, 
+                                    child: TextFormField(
+                                      controller: seriControllers[index],
+                                      decoration: InputDecoration(
+                                        labelText: "Seri",
+                                        labelStyle: GoogleFonts.poppins(
+                                          textStyle: const TextStyle(
+                                            color: Colors.black54,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(8.0),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(8),
+                                          borderSide: const BorderSide(color: _blueColor, width: 1.5),
+                                        ),
                                       ),
-                                    ),
-                                    contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8.0),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(color: _blueColor, width: 1.5),
-                                    ),
-                                  ),
-                                  style: GoogleFonts.poppins(
-                                    textStyle: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 16,
+                                      style: GoogleFonts.poppins(
+                                        textStyle: const TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 16,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Container(
-                                width: 200, 
-                                child: TextFormField(
-                                  controller: merkController,
-                                  readOnly: !isEditing[index],
-                                  decoration: InputDecoration(
-                                    labelText: "Merk",
-                                    labelStyle: GoogleFonts.poppins(
-                                      textStyle: const TextStyle(
-                                        color: Colors.black54,
-                                        fontSize: 16,
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Container(
+                                    width: 200, 
+                                    child: TextFormField(
+                                      controller: merkControllers[index],
+                                      decoration: InputDecoration(
+                                        labelText: "Merk",
+                                        labelStyle: GoogleFonts.poppins(
+                                          textStyle: const TextStyle(
+                                            color: Colors.black54,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(8.0),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(8),
+                                          borderSide: const BorderSide(color: _blueColor, width: 1.5),
+                                        ),
                                       ),
-                                    ),
-                                    contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8.0),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(color: _blueColor, width: 1.5),
-                                    ),
-                                  ),
-                                  style: GoogleFonts.poppins(
-                                    textStyle: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 16,
+                                      style: GoogleFonts.poppins(
+                                        textStyle: const TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 16,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
-                            IconButton(
-                              icon: Icon(isEditing[index] ? Icons.save_rounded : Icons.mode_edit_outlined, color: Colors.blue,),
-                              onPressed: () async {
-                                if (isEditing[index]) {
-                                  QuickAlert.show(
-                                    context: context,
-                                    type: QuickAlertType.confirm,
-                                    title: 'Konfirmasi',
-                                    text: 'Apakah Anda yakin ingin menyimpan perubahan?',
-                                    confirmBtnText: 'Nggeh',
-                                    cancelBtnText: 'Mboten',
-                                    onConfirmBtnTap: () async {
-                                      Navigator.of(context).pop(); 
-                                      await updateInventoryDetail(
-                                        int.parse(detail['id']),
-                                        seriController.text,
-                                        merkController.text,
-                                      );
-                                      QuickAlert.show(
-                                        context: context,
-                                        type: QuickAlertType.success,
-                                        text: 'Data berhasil diperbarui!',
-                                      );
-                                    },
-                                    onCancelBtnTap: () {
-                                      Navigator.of(context).pop(); 
-                                    },
-                                  );
-                                }
-                                setState(() {
-                                  for (int i = 0; i < isEditing.length; i++) {
-                                    isEditing[i] = false;
-                                  }
-                                  isEditing[index] = !isEditing[index];
-                                });
-                              },
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.delete_outline_rounded, color: Colors.red,),
-                              onPressed: () async {
-                                QuickAlert.show(
-                                  context: context,
-                                  type: QuickAlertType.confirm,
-                                  title: 'Konfirmasi',
-                                  text: 'Apakah Anda yakin ingin menghapus item ini?',
-                                  confirmBtnText: 'Nggeh',
-                                  cancelBtnText: 'Mboten',
-                                  onConfirmBtnTap: () async {
-                                    Navigator.of(context).pop(); 
-                                    await deleteInventoryDetail(int.parse(detail['id']));
-                                    setState(() {
-                                      itemDetails.removeAt(index);
-                                    });
+                                IconButton(
+                                  icon: const Icon(Icons.delete_outline_rounded, color: Colors.red,),
+                                  onPressed: () async {
                                     QuickAlert.show(
                                       context: context,
-                                      type: QuickAlertType.success,
-                                      text: 'Data berhasil dihapus!',
+                                      type: QuickAlertType.confirm,
+                                      title: 'Konfirmasi',
+                                      text: 'Apakah Anda yakin ingin menghapus item ini?',
+                                      confirmBtnText: 'Nggeh',
+                                      cancelBtnText: 'Mboten',
+                                      onConfirmBtnTap: () async {
+                                        Navigator.of(context).pop(); 
+                                        await deleteInventoryDetail(int.parse(detail['id']));
+                                        setState(() {
+                                          itemDetails.removeAt(index);
+                                          seriControllers.removeAt(index);
+                                          merkControllers.removeAt(index);
+                                        });
+                                        QuickAlert.show(
+                                          context: context,
+                                          type: QuickAlertType.success,
+                                          text: 'Data berhasil dihapus!',
+                                        );
+                                      },
+                                      onCancelBtnTap: () {
+                                        Navigator.of(context).pop();
+                                      },
                                     );
                                   },
-                                  onCancelBtnTap: () {
-                                    Navigator.of(context).pop();
-                                  },
-                                );
-                              },
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: Text(
-                  "Tutup",
-                  style: GoogleFonts.poppins(
-                    textStyle: const TextStyle(
-                      color: Colors.blue,
-                      fontSize: 16,
-                    ),
-                  ),
+                      );
+                    }).toList(),
+                  ],
                 ),
               ),
-            ],
-          );
-        },
-      );
-    },
-  );
-}
+              actions: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    children: [
+                      TextButton(
+                        onPressed: () async {
+                          QuickAlert.show(
+                            context: context,
+                            type: QuickAlertType.confirm,
+                            title: 'Konfirmasi',
+                            text: 'Apakah Anda yakin ingin menyimpan semua perubahan?',
+                            confirmBtnText: 'Nggeh',
+                            cancelBtnText: 'Mboten',
+                            onConfirmBtnTap: () async {
+                              Navigator.of(context).pop(); 
+                              for (int i = 0; i < itemDetails.length; i++) {
+                                await updateInventoryDetail(
+                                  int.parse(itemDetails[i]['id']),
+                                  seriControllers[i].text,
+                                  merkControllers[i].text,
+                                  namaBarangController.text,
+                                );
+                              }
+                              QuickAlert.show(
+                                context: context,
+                                type: QuickAlertType.success,
+                                text: 'Semua data berhasil diperbarui!',
+                              );
+                            },
+                            onCancelBtnTap: () {
+                              Navigator.of(context).pop();
+                            },
+                          );
+                        },
+                        child: Text(
+                          "Simpan",
+                          style: GoogleFonts.poppins(
+                            textStyle: const TextStyle(
+                              color: Colors.blue,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () async {
+                          QuickAlert.show(
+                            context: context,
+                            type: QuickAlertType.confirm,
+                            title: 'Konfirmasi',
+                            text: 'Apakah Anda yakin ingin menghapus item ini beserta detailnya?',
+                            confirmBtnText: 'Nggeh',
+                            cancelBtnText: 'Mboten',
+                            onConfirmBtnTap: () async {
+                              Navigator.of(context).pop();
+                              await deleteItem(int.parse(item['id']));
+                              QuickAlert.show(
+                                context: context,
+                                type: QuickAlertType.success,
+                                text: 'Item dan detail berhasil dihapus!',
+                              );
+                            },
+                            onCancelBtnTap: () {
+                              Navigator.of(context).pop();
+                            },
+                          );
+                        },
+                        child: Text(
+                          "Hapus",
+                          style: GoogleFonts.poppins(
+                            textStyle: const TextStyle(
+                              color: Colors.red,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+
+
 
 
   @override
