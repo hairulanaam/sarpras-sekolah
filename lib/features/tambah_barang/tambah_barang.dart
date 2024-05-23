@@ -77,7 +77,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
   }
 
   Future<void> _submitData() async {
-    final url = Uri.parse('http://192.168.1.9/api_sarpras/add_item.php');
+    final url = Uri.parse('http://192.168.1.19/api_sarpras/add_item.php');
     var request = http.MultipartRequest('POST', url);
     request.fields['nama_barang'] = _namaBarangController.text;
 
@@ -404,8 +404,8 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                   type: QuickAlertType.confirm,
                   title: 'Konfirmasi',
                   text: 'Apakah Anda yakin ingin menambahkan data ini?',
-                  confirmBtnText: 'Nggeh',
-                  cancelBtnText: 'Mboten',
+                  confirmBtnText: 'Ya',
+                  cancelBtnText: 'Tidak',
                   onConfirmBtnTap: () async {
                     Navigator.of(context).pop();
                     await _submitData();

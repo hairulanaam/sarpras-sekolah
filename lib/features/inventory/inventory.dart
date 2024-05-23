@@ -31,8 +31,8 @@ class _InventoryPageState extends State<InventoryPage> {
   // bool isEditing = false;
 
   getAllItems() async {
-    var response = await http.get(Uri.parse("http://192.168.1.9/api_sarpras/list_inventory.php"));
-    var response2 = await http.get(Uri.parse("http://192.168.1.9/api_sarpras/list_inventory_detail.php"));
+    var response = await http.get(Uri.parse("http://192.168.1.19/api_sarpras/list_inventory.php"));
+    var response2 = await http.get(Uri.parse("http://192.168.1.19/api_sarpras/list_inventory_detail.php"));
     if (response.statusCode == 200) {
       setState(() {
         itemList = json.decode(response.body);
@@ -47,7 +47,7 @@ class _InventoryPageState extends State<InventoryPage> {
 
   int totalRows = 0;
   Future<void> totalItems() async {
-    final response = await http.get(Uri.parse('http://192.168.1.9/api_sarpras/total_items.php'));
+    final response = await http.get(Uri.parse('http://192.168.1.19/api_sarpras/total_items.php'));
     final data = json.decode(response.body);
     setState(() {
       totalRows = data['total_rows'];
@@ -60,7 +60,7 @@ class _InventoryPageState extends State<InventoryPage> {
 
 Future<void> updateInventoryDetail(int id, String nomorSeri, String merk, String namaBarang) async {
   final response = await http.post(
-    Uri.parse("http://192.168.1.9/api_sarpras/edit_list.php"),
+    Uri.parse("http://192.168.1.19/api_sarpras/edit_list.php"),
     body: {
       'id': id.toString(),
       'nomor_seri': nomorSeri,
@@ -84,7 +84,7 @@ Future<void> updateInventoryDetail(int id, String nomorSeri, String merk, String
 
 Future<void> deleteInventoryDetail(int id) async {
   final response = await http.post(
-    Uri.parse("http://192.168.1.9/api_sarpras/delete_list.php"),
+    Uri.parse("http://192.168.1.19/api_sarpras/delete_list.php"),
     body: {
       'id': id.toString(),
     },
@@ -109,7 +109,7 @@ Future<void> deleteInventoryDetail(int id) async {
 
   Future<void> deleteItem(int id) async {
     final response = await http.post(
-      Uri.parse("http://192.168.1.9/api_sarpras/delete_barang.php"),
+      Uri.parse("http://192.168.1.19/api_sarpras/delete_barang.php"),
       body: {
         'id': id.toString(),
       },
@@ -288,8 +288,8 @@ Future<void> deleteInventoryDetail(int id) async {
                                       type: QuickAlertType.confirm,
                                       title: 'Konfirmasi',
                                       text: 'Apakah Anda yakin ingin menghapus item ini?',
-                                      confirmBtnText: 'Nggeh',
-                                      cancelBtnText: 'Mboten',
+                                      confirmBtnText: 'Ya',
+                                      cancelBtnText: 'Tidak',
                                       onConfirmBtnTap: () async {
                                         Navigator.of(context).pop(); 
                                         await deleteInventoryDetail(int.parse(detail['id']));
@@ -331,8 +331,8 @@ Future<void> deleteInventoryDetail(int id) async {
                             type: QuickAlertType.confirm,
                             title: 'Konfirmasi',
                             text: 'Apakah Anda yakin ingin menyimpan semua perubahan?',
-                            confirmBtnText: 'Nggeh',
-                            cancelBtnText: 'Mboten',
+                            confirmBtnText: 'Ya',
+                            cancelBtnText: 'Tidak',
                             onConfirmBtnTap: () async {
                               Navigator.of(context).pop(); 
                               for (int i = 0; i < itemDetails.length; i++) {
@@ -371,8 +371,8 @@ Future<void> deleteInventoryDetail(int id) async {
                             type: QuickAlertType.confirm,
                             title: 'Konfirmasi',
                             text: 'Apakah Anda yakin ingin menghapus item ini beserta detailnya?',
-                            confirmBtnText: 'Nggeh',
-                            cancelBtnText: 'Mboten',
+                            confirmBtnText: 'Ya',
+                            cancelBtnText: 'Tidak',
                             onConfirmBtnTap: () async {
                               Navigator.of(context).pop();
                               await deleteItem(int.parse(item['id']));

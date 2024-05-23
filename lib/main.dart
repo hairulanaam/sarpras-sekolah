@@ -5,9 +5,11 @@ import 'package:sarprasonlinemobile/features/inventory/inventory.dart';
 import 'package:sarprasonlinemobile/features/login/login.dart';
 import 'package:sarprasonlinemobile/features/profile/profile.dart';
 import 'package:sarprasonlinemobile/features/register/register_page.dart';
+import 'package:sarprasonlinemobile/features/reset_password/input_kode.dart';
 import 'package:sarprasonlinemobile/features/tambah_barang/tambah_barang.dart';
 import 'package:sarprasonlinemobile/features/login/login.dart';
 import 'package:sarprasonlinemobile/bottom_navigation/navigation_menu.dart';
+import 'package:sarprasonlinemobile/features/reset_password/input_nomor.dart';
 
 void main() {
   runApp(const MyApp());

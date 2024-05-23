@@ -11,7 +11,7 @@ import 'package:sarprasonlinemobile/features/detail_item/detail.dart';
 import 'package:sarprasonlinemobile/common_widgets/appbar/appbar.dart';
 import 'package:sarprasonlinemobile/common_widgets/curves/curves_widget.dart';
 import 'package:sarprasonlinemobile/bottom_navigation/navigation_menu.dart';
-import 'package:sarprasonlinemobile/bottom_navigation/custom_nav.dart';
+
 
 const _blueColor = Color(0xFF3B82F6);
 const _darkblueColor = Color(0xff194185);
@@ -27,15 +27,10 @@ class _DashboardPageState extends State<DashboardPage> {
   final controller = TextEditingController();
   List<Item> items = allItem;
 
-
-
-//  di atas tab bar tambahkn card untuk menampilkan berapa barang yang pengajuan dipinjam dan riwayat
-// modifikasi listview dahsboard sperti di youtube furniture app
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        // bottomNavigationBar: ,
         body: SingleChildScrollView(
           child: Column(
             children: [

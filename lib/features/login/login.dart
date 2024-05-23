@@ -5,6 +5,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:sarprasonlinemobile/features/dashboard/dashboard.dart';
 import 'package:sarprasonlinemobile/features/register/register_page.dart';
 import 'package:sarprasonlinemobile/bottom_navigation/navigation_menu.dart';
+import 'package:sarprasonlinemobile/features/reset_password/input_nomor.dart';
+import 'package:sarprasonlinemobile/features/reset_password/ubah_password.dart';
 
 const _blueColor = Color(0xFF3B82F6);
 class LoginPage extends StatefulWidget {
@@ -95,7 +97,7 @@ class _LoginPageState extends State<LoginPage> {
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const NavigationMenu())
+                            MaterialPageRoute(builder: (_) => const DashboardPage())
                           );
                         },
                         style: ElevatedButton.styleFrom(
@@ -117,32 +119,62 @@ class _LoginPageState extends State<LoginPage> {
                         )
                       ),
                     ),
-                    Container(
-                      height: 60,
-                      width: MediaQuery.of(context).size.width,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(context,
-                            MaterialPageRoute(builder: (_) => const RegisterPage())
-                          );
-                        },
-                          style: ElevatedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15)
-                            ),
-                            backgroundColor: const Color(0xFF3B82F6),
-                            elevation: 0,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          height: 60,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(context,
+                                MaterialPageRoute(builder: (_) => const InputNomorPage())
+                              );
+                            },
+                              style: ElevatedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15)
+                                ),
+                                backgroundColor: const Color(0xFF3B82F6),
+                                elevation: 0,
+                              ),
+                            child: Text(
+                              "Lupa Password",
+                              style: GoogleFonts.poppins(
+                                textStyle: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500),
+                              ),
+                            )
                           ),
-                        child: Text(
-                          "Register",
-                          style: GoogleFonts.poppins(
-                            textStyle: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500),
+                        ),
+                        Container(
+                          height: 60,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(context,
+                                MaterialPageRoute(builder: (_) => const RegisterPage())
+                              );
+                            },
+                              style: ElevatedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15)
+                                ),
+                                backgroundColor: const Color(0xFF3B82F6),
+                                elevation: 0,
+                              ),
+                            child: Text(
+                              "Register",
+                              style: GoogleFonts.poppins(
+                                textStyle: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500),
+                              ),
+                            )
                           ),
-                        )
-                      ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
