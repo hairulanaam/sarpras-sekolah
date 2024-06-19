@@ -1,44 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:sarprasonlinemobile/database/api.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 const _blueColor = Color(0xFF3B82F6);
 
-class BottomBar extends StatefulWidget {
-  final String idPemesanan;
-
-  const BottomBar({Key? key, required this.idPemesanan}) : super(key: key);
-
-  @override
-  _BottomBarState createState() => _BottomBarState();
-}
-
-class _BottomBarState extends State<BottomBar> {
-  Future<void> update() async {
-    final response = await http.put(
-      Uri.parse('${Api.InventoryPengajuan}/${widget.idPemesanan}'),
-      headers: <String, String>{
-        'Content-Type': 'application/json; charset=UTF-8',
-      },
-    );
-    if (response.statusCode == 200) {
-      final responseData = json.decode(response.body);
-      // Lakukan sesuatu dengan responseData jika diperlukan
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Update successful')),
-      );
-    } else {
-      throw Exception('Failed to update data');
-    }
-  }
+class BottomBar extends StatelessWidget {
+  const BottomBar({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Colors.white, 
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(16),
           topRight: Radius.circular(16),
@@ -48,7 +20,7 @@ class _BottomBarState extends State<BottomBar> {
             color: Colors.grey.withOpacity(0.5),
             spreadRadius: 2,
             blurRadius: 5,
-            offset: Offset(0, 3),
+            offset: Offset(0, 3), 
           ),
         ],
       ),
@@ -62,15 +34,7 @@ class _BottomBarState extends State<BottomBar> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               ElevatedButton(
-                onPressed: () async {
-                  try {
-                    await update();
-                  } catch (e) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Failed to update data: $e')),
-                    );
-                  }
-                },
+                onPressed: () {},
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
@@ -83,10 +47,9 @@ class _BottomBarState extends State<BottomBar> {
                   "Setuju",
                   style: GoogleFonts.poppins(
                     textStyle: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500),
                   ),
                 ),
               ),
@@ -105,10 +68,9 @@ class _BottomBarState extends State<BottomBar> {
                   "Tolak",
                   style: GoogleFonts.poppins(
                     textStyle: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500),
                   ),
                 ),
               ),
